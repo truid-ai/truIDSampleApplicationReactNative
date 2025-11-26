@@ -110,6 +110,9 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+    implementation ("com.github.truid-ai:android-sdk:1.2.4")
+    //for networking
+    implementation ("com.github.amitshekhariitbhu.Fast-Android-Networking:android-networking:1.0.4")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
