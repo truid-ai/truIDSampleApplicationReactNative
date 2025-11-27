@@ -1,6 +1,7 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+apply plugin: "org.jetbrains.kotlin.plugin.compose"
 
 /**
  * This is the configuration block to customize your React Native Android app.
@@ -105,12 +106,23 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+     buildFeatures {
+        compose true
+    }
 }
 
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
     implementation ("com.github.truid-ai:android-sdk:1.2.4")
+
+    implementation platform('androidx.compose:compose-bom:2025.08.00')
+    implementation "androidx.compose.material:material-icons-core"
+    implementation "androidx.compose.material:material-icons-extended"
+    implementation "androidx.compose.ui:ui:1.9.0"
+    implementation "androidx.compose.material:material:1.9.0"
+    implementation "androidx.compose.ui:ui-tooling-preview:1.9.0"
+    implementation 'androidx.activity:activity-compose:1.10.1'
     //for networking
     implementation ("com.github.amitshekhariitbhu.Fast-Android-Networking:android-networking:1.0.4")
 
