@@ -8,6 +8,7 @@ import com.facebook.react.bridge.WritableMap
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
 import com.truidsampleapplication.MainActivity
+import android.util.Log
 
 
 
@@ -20,7 +21,9 @@ class NativeTruidSDKModule(reactContext: ReactApplicationContext) :
     override fun getName() = NAME
 
     override fun launchTruID(promise: Promise){
+      Log.d("truidNativeSDK", "launching truid sdk")
         if(currentActivity == null){
+          Log.d("truidNativeSDK", "no current activity")
           promise.reject("no current activity", "no current activity")
         }
         else{

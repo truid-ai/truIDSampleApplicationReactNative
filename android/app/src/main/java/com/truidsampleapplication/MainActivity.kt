@@ -106,6 +106,7 @@ class MainActivity : ReactActivity() {
 
             },
             onError = { _ ->
+                Log.e(TruID.LOG_TAG, "Error while generating token.")
             }
         )
     }
