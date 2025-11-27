@@ -1,0 +1,45 @@
+package com.truidsampleapplication
+
+import android.content.Context
+import android.content.SharedPreferences
+import com.truidsampleapplication.NativeTruidSDKSpec
+import com.facebook.react.bridge.ReactApplicationContext
+import com.facebook.react.bridge.WritableMap
+import com.facebook.react.bridge.Arguments
+import com.facebook.react.bridge.Promise
+
+
+
+class NativeTruidSDKModule(reactContext: ReactApplicationContext) :
+    NativeTruidSDKSpec(reactContext) {
+
+      private val currentActivity = reactContext.currentActivity
+    
+    
+    override fun getName() = NAME
+
+    override fun launchTruID(promise: Promise){
+        if(currentActivity == null){
+          promise.reject("no current activity", "no current activity")
+        }
+        else{
+          
+            (currentActivity as MainActivity).runTruID { result ->
+
+              val res = Arguments.createMap()
+              res.putString("sessionID", result.sessionID)
+              res.putBoolean("status", result.verificationStatus)
+              res.putString("error", result.error)
+              promise.resolve(res)
+              
+             }
+          
+          
+        }
+        
+    }
+
+    companion object {
+        const val NAME = "NativeTruidSDK"
+    }
+}
