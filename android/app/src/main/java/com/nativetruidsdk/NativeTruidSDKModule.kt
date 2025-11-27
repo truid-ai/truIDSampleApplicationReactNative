@@ -1,12 +1,13 @@
-package com.truidsampleapplication
+package com.nativetruidsdk
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.truidsampleapplication.NativeTruidSDKSpec
+import com.nativetruidsdk.NativeTruidSDKSpec
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.WritableMap
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
+import com.truidsampleapplication.MainActivity
 
 
 

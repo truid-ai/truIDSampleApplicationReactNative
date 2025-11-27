@@ -14,6 +14,8 @@ import android.util.Log
 import com.truid.android.AuthenticateWithTruID
 import com.truid.android.vision.FingerprintOptions
 import com.truid.android.vision.FingersToScan
+import androidx.activity.result.ActivityResultLauncher
+import android.os.Bundle
 
 class MainActivity : ReactActivity() {
 
@@ -22,7 +24,12 @@ class MainActivity : ReactActivity() {
      * rendering of the component.
      */
     override fun getMainComponentName(): String = "truIDSampleApplication"
-
+    private val truIDLauncher = registerForActivityResult(AuthenticateWithTruID()) { result ->
+            // Handle the result
+            callback(result)
+        }
+    private lateinit var callback: (AuthenticateWithTruID.Output) -> Unit
+    
 
     private fun generateToken(
         apiKey: String,
@@ -58,17 +65,7 @@ class MainActivity : ReactActivity() {
 
     fun runTruID(cb: (AuthenticateWithTruID.Output) -> Unit) {
 
-       val authenticateUser = registerForActivityResult(AuthenticateWithTruID()) { result ->
-
-        //result.errror is a String that contains error messages if any error occurs while the SDK is running. some of the error messages are:
-        //'Error while creating session'
-        //'Configuration not found while creating session'
-        //'Api not initialized'
-        //getting verification data here
-
-        cb(result)
-    }
-
+        callback = cb
         generateToken( //calling the function created in the previous step
             apiKey = "<API Key goes here>",
             onSuccess = { token ->
@@ -78,7 +75,7 @@ class MainActivity : ReactActivity() {
                 TruID.setFailedColor(249, 78, 78)
                 TruID.setAPILink("https://staging-api.truid.ai")  // or use URL of on premise server
                 //passing token and configuring what steps to run here
-                authenticateUser.launch(
+                truIDLauncher.launch(
                     AuthenticateWithTruID.Input(
                         token = token,
                         enableFaceLiveness = false,

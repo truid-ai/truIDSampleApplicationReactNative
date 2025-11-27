@@ -6,11 +6,19 @@
  */
 
 import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import {
+  Pressable,
+  StatusBar,
+  StyleSheet,
+  Text,
+  useColorScheme,
+  View,
+} from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import NativeTruidSDK from './specs/NativeTruidSDK';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -28,10 +36,16 @@ function AppContent() {
 
   return (
     <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+      <Pressable
+        style={styles.button}
+        onPress={async () => {
+          console.log('Starting TruID');
+          const res = await NativeTruidSDK?.launchTruID();
+          console.log('TruID result: ', res);
+        }}
+      >
+        <Text>Start TruID</Text>
+      </Pressable>
     </View>
   );
 }
@@ -39,6 +53,14 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  button: {
+    backgroundColor: 'blue',
+    padding: 10,
+    borderRadius: 5,
+    margin: 10,
   },
 });
 
